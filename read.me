@@ -1,0 +1,19 @@
+# AnyTalk
+
+Plataforma multiusuário para prática diária de inglês com cadastro e login, dashboards individuais, conversação assistida por IA, quizzes, síntese de voz, repetição espaçada e acompanhamento de progresso.
+
+## Executar
+
+Sem IA online: abra `index.html` diretamente. O tutor usa o modo local.
+
+Com IA online (PowerShell):
+
+```powershell
+$env:OPENAI_API_KEY="sua-chave"
+$env:OPENAI_MODEL="gpt-4.1-mini"
+node server.js
+```
+
+Depois, acesse `http://localhost:4173`. A chave permanece somente no servidor. Nunca coloque a chave no JavaScript do navegador.
+
+As senhas são protegidas com `scrypt` e salt individual. Os usuários ficam em `data/users.json`; para publicar de verdade, substitua esse arquivo por PostgreSQL ou outro banco gerenciado.
